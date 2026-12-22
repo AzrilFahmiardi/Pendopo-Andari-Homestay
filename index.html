@@ -1104,6 +1104,8 @@
                             <div
                                 class="px-4 py-3 border border-wood-brown/10 bg-white/70 backdrop-blur-sm text-xs uppercase tracking-[0.25em] text-wood-brown/80 font-semibold">Family-run
                                 warmth</div>
+                            <div
+                                class="px-4 py-3 border border-wood-brown/10 bg-white/70 backdrop-blur-sm text-xs uppercase tracking-[0.25em] text-wood-brown/80 font-semibold inline-flex items-center gap-2"><span class="material-symbols-outlined text-leaf-green" style="font-size:16px" aria-hidden="true">mosque</span><span class="chip-label">Syariah</span></div>
                         </div>
                         <div class="flex flex-wrap gap-4 mt-12">
                             <a
@@ -2007,6 +2009,15 @@
 
                     <div class="faq-item" onclick="toggleFaq(this)">
                         <div class="faq-question">
+                            <div class="flex-1">Apakah Pendopo Andari Homestay menerapkan konsep syariah?</div>
+                            <span
+                                class="material-symbols-outlined faq-icon">expand_more</span>
+                        </div>
+                        <div class="faq-answer">Ya. Pendopo Andari Homestay menerapkan konsep syariah. Tamu lawan jenis wajib menunjukkan surat nikah saat check-in. Silakan hubungi host jika ada pertanyaan sebelum memesan.</div>
+                    </div>
+
+                    <div class="faq-item" onclick="toggleFaq(this)">
+                        <div class="faq-question">
                             <div class="flex-1">Apakah Pendopo Andari Homestay
                                 menawarkan layanan laundry?</div>
                             <span
@@ -2298,6 +2309,7 @@
 
     const faqEntriesByLanguage = {
         id: [
+            { q: 'Apakah Pendopo Andari Homestay menerapkan konsep syariah?', a: 'Ya. Pendopo Andari Homestay menerapkan konsep syariah. Tamu lawan jenis wajib menunjukkan surat nikah saat check-in. Silakan hubungi host jika ada pertanyaan sebelum memesan.' },
             { q: 'Apakah Pendopo Andari Homestay menawarkan layanan laundry?', a: 'Ya. Mesin cuci tersedia gratis untuk digunakan tamu, sedangkan deterjen dibeli sendiri sesuai selera Anda. Silakan menghubungi properti untuk informasi lebih lanjut.' },
             { q: 'Tempat wisata menarik apa saja yang ada di sekitar Pendopo Andari Homestay yang dapat ditempuh dengan berjalan kaki?', a: 'Saat menginap di Pendopo Andari Homestay, mulai liburan Anda dengan menjelajahi tempat-tempat wisata menarik di dekat properti dengan berjalan kaki, seperti Roket, Gereja Santo Fransiskus Xaverius Yogyakarta, dan Parabola Berbisik.' },
             { q: 'Taman umum apa saja yang ada di sekitar Pendopo Andari Homestay?', a: 'Saat menginap di Pendopo Andari Homestay, nikmati jalan-jalan pagi atau sore di taman terdekat seperti Roket, Parabola Berbisik, dan Peraga Observatorium.' },
@@ -2312,6 +2324,7 @@
             { q: 'Pukul berapa saya dapat melakukan check-in dan check-out di Pendopo Andari Homestay?', a: 'Waktu check-in dimulai pukul 13.00 hingga 23.00, sedangkan waktu check-out adalah hingga pukul 12.00 siang. Anda dapat mengajukan check-in lebih awal atau check-out lebih lama saat memesan, namun tergantung pada ketersediaan. Tamu yang melakukan check-in atau check-out sebelum atau setelah periode waktu yang telah ditentukan dapat dibebankan biaya tambahan.' }
         ],
         en: [
+            { q: 'Is Pendopo Andari Homestay sharia-compliant?', a: 'Yes. Pendopo Andari Homestay follows sharia principles. Guests of the opposite sex must present a marriage certificate at check-in. Please contact the host if you have any questions before booking.' },
             { q: 'Does Pendopo Andari Homestay provide laundry service?', a: 'Yes. A washing machine is available for guests to use free of charge, while detergent is purchased separately based on your preference. Please contact the property for more details.' },
             { q: 'What nearby attractions can be reached on foot from Pendopo Andari Homestay?', a: 'While staying at Pendopo Andari Homestay, you can start your trip by exploring nearby attractions on foot, such as Roket, St. Francis Xavier Church Yogyakarta, and Parabola Berbisik.' },
             { q: 'What public parks are near Pendopo Andari Homestay?', a: 'During your stay, enjoy a morning or evening walk in nearby parks such as Roket, Parabola Berbisik, and Peraga Observatorium.' },
@@ -2335,7 +2348,7 @@
             heroTagline: 'Sebuah Rumah Warisan yang Privat',
             heroTitle: 'Ketenangan <br /><span class="italic font-normal">Personal.</span>',
             heroSubtitle: 'Di jantung Yogyakarta, kami mengutamakan kualitas di atas kuantitas. Tujuh kamar, kehangatan tak terbatas.',
-            heroChips: ['Tujuh kamar', 'Retret tenang', 'Keakraban keluarga'],
+            heroChips: ['Tujuh kamar', 'Retret tenang', 'Keakraban keluarga', 'Syariah'],
             heroButtons: ['Jelajahi Cerita', 'Pesan Menginap'],
             heroEditorialKicker: 'Editorial stay',
             heroEditorialText: 'Rumah tenang dengan kehangatan yang terasa hidup, untuk tamu yang menyukai atmosfer dibanding keramaian.',
@@ -2446,7 +2459,7 @@
             heroTagline: 'A Private Heritage Sanctuary',
             heroTitle: 'Personal <br /><span class="italic font-normal">Serenity.</span>',
             heroSubtitle: 'In the heart of Yogyakarta, we prioritize quality over volume. Seven rooms, infinite warmth.',
-            heroChips: ['Seven rooms', 'Quiet retreat', 'Family-run warmth'],
+            heroChips: ['Seven rooms', 'Quiet retreat', 'Family-run warmth', 'Sharia-compliant'],
             heroButtons: ['Explore Story', 'Book Stay'],
             heroEditorialKicker: 'Editorial stay',
             heroEditorialText: 'A calm house with a lived-in warmth, designed for guests who prefer atmosphere over volume.',
@@ -2685,7 +2698,8 @@
         const heroChips = document.querySelectorAll('[data-hero-stage] .flex.flex-wrap.gap-3.mt-10 > div');
         heroChips.forEach((chip, index) => {
             if (t('heroChips')[index]) {
-                chip.textContent = t('heroChips')[index];
+                const label = chip.querySelector('.chip-label');
+                (label || chip).textContent = t('heroChips')[index];
             }
         });
 
